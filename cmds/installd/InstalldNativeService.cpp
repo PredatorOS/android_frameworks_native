@@ -14,6 +14,7 @@
 ** limitations under the License.
 */
 
+#include "AppDataBackup.h"
 #include "InstalldNativeService.h"
 
 #include <dirent.h>
@@ -5037,6 +5038,29 @@ binder::Status InstalldNativeService::moveAppDataPath(
                   callback);
     t.detach();
     return ok();
+}
+
+binder::Status InstalldNativeService::backupAppData(
+        const std::optional<std::string>& uuid, const std::string& packageName, int32_t userId,
+        int32_t flags, const android::os::ParcelFileDescriptor& outFd) {
+    ENFORCE_UID(AID_SYSTEM);
+    ENFORCE_VALID_USER(userId);
+    CHECK_ARGUMENT_UUID(uuid);
+    CHECK_ARGUMENT_PACKAGE_NAME(packageName);
+    LOCK_PACKAGE_USER();
+    return backup_app_data_stream(uuid, packageName, userId, flags, outFd.get());
+}
+
+binder::Status InstalldNativeService::restoreAppData(
+        const std::optional<std::string>& uuid, const std::string& packageName, int32_t userId,
+        int32_t appId, const std::string& seInfo, int32_t flags,
+        const android::os::ParcelFileDescriptor& inFd) {
+    ENFORCE_UID(AID_SYSTEM);
+    ENFORCE_VALID_USER(userId);
+    CHECK_ARGUMENT_UUID(uuid);
+    CHECK_ARGUMENT_PACKAGE_NAME(packageName);
+    LOCK_PACKAGE_USER();
+    return restore_app_data_stream(uuid, packageName, userId, appId, seInfo, flags, inFd.get());
 }
 
 }  // namespace installd

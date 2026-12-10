@@ -34,6 +34,7 @@ cc_defaults {
         "-Wunreachable-code-return",
     ],
     srcs: [
+        "AppDataBackup.cpp",
         "CacheItem.cpp",
         "CacheTracker.cpp",
         "CrateManager.cpp",
