@@ -240,6 +240,14 @@ public:
                                    int32_t flags, int32_t callerUid,
                                    const android::sp<IAppDataOperationCallback>& callback);
 
+    binder::Status backupAppData(const std::optional<std::string>& uuid,
+                                 const std::string& packageName, int32_t userId, int32_t flags,
+                                 const android::os::ParcelFileDescriptor& outFd);
+    binder::Status restoreAppData(const std::optional<std::string>& uuid,
+                                  const std::string& packageName, int32_t userId, int32_t appId,
+                                  const std::string& seInfo, int32_t flags,
+                                  const android::os::ParcelFileDescriptor& inFd);
+
 private:
     std::recursive_mutex mLock;
     std::unordered_map<userid_t, std::weak_ptr<std::shared_mutex>> mUserIdLock;

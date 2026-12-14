@@ -204,6 +204,17 @@ interface IInstalld {
             @utf8InCpp String toPath, int userId, int appId, @utf8InCpp String seInfo, int flags,
             int callerUid, IAppDataOperationCallback callback);
 
+    void backupAppData(@nullable @utf8InCpp String uuid, @utf8InCpp String packageName,
+            int userId, int flags, in ParcelFileDescriptor outFd);
+    void restoreAppData(@nullable @utf8InCpp String uuid, @utf8InCpp String packageName,
+            int userId, int appId, @utf8InCpp String seInfo, int flags,
+            in ParcelFileDescriptor inFd);
+
+    const int FLAG_BACKUP_CE = 0x1;
+    const int FLAG_BACKUP_DE = 0x2;
+    const int FLAG_BACKUP_EXT_DATA = 0x4;
+    const int FLAG_BACKUP_EXT_OBB = 0x8;
+
     const int FLAG_STORAGE_DE = 0x1;
     const int FLAG_STORAGE_CE = 0x2;
     const int FLAG_STORAGE_EXTERNAL = 0x4;
